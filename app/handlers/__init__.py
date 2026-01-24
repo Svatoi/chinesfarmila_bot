@@ -1,2 +1,4 @@
-from .user_private import up_router
-from .admin_private import ap_router
+from .routers import up_router, ap_router
+
+from .user_private import commands, shop, profile, orders, history
+from .admin_private import *
