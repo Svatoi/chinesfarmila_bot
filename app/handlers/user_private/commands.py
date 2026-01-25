@@ -74,27 +74,29 @@ async def shop_command_call(call: CallbackQuery, state: FSMContext):
     )
    
 
-@up_router.callback_query(F.data.startswith("profile_f"))
-async def help_command(call: CallbackQuery, state: FSMContext):
+@up_router.callback_query(MessageState.main_pg , F.data.startswith("profile_f"))
+async def backet_page(call: CallbackQuery, state: FSMContext):
     
     await state.set_state(MessageState.profile_pg)
     
-    await call.message.edit_text(
-        text=(
-            "<b>👤 Ваш профиль</b>\n\n"
-            "🎁 <b>Бонусы:</b> будут отображаться здесь\n"
-            "💵 <b>Общая сумма покупок:</b> ...\n"
-            "🛒 <b>Товаров в корзине:</b> ...\n"
-            "🌍 <b>Сервер:</b> ...\n"
-        ),
+    #Test 
+    await call.message.edit_text(text=(
+        "<b>👤 #user_name </b>\n\n"
+        "📦 <b>Заказов всего:</b> 7  \n"
+        "⏳ <b>Активных:</b> 1  \n\n"
+        "💰 <b>Баланс:</b> 12.5$  \n"
+        "🎁 <b>Бонусы:</b> 2.0$  \n\n"
+        "⭐ <b>Репутация:</b> 4.6  \n"
+        "🆔 <b>ID:</b> 83920145\n\n"
+        "<i>Ниже ты можешь управлять заказами или вернуться в магазин</i> ⬇️"
+    ),
         reply_markup=create_btns(btns={
-            "📦 Мои заказы": "orders_f",
-            "🌐 Сменить сервер": "server_f",
-            "📜 История покупок": "history_f",
-            "⬅️ Назад": "back"
-        })
-    )
-    await state.set_state(MessageState.profile_pg)
+            "🛒 Мои заказы": "my_orders_f",
+            "➕ Пополнить баланс": "topup_balance_f",
+            "⭐ Отзывы": "reviews_f",
+            "⬅️ Назад в меню": "back"
+    }, size=(1,2))
+        )
 
 
 @up_router.callback_query(F.data.startswith("back"))
