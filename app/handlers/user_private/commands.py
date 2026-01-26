@@ -15,7 +15,7 @@ logger.info("Хендлер по командам загружился")
 
 @up_router.message(or_f(Command('start'), CommandStart(deep_link=True)))
 async def start_command(message: Message, state: FSMContext):
-    
+
     await state.clear()
     
     await state.set_state(MessageState.main_pg)
@@ -32,15 +32,31 @@ async def start_command(message: Message, state: FSMContext):
             "👤 Профиль": "profile_f",
             "💎 Магазин": "shop_f"
     }, size=(1,2)))
+
+async def back_to_menu(call: CallbackQuery, state: FSMContext):
+   
+    await state.set_state(MessageState.main_pg)
+
+    await call.message.edit_text(text=(
+            "<b>👋 Хай!</b> Я вижу, что у тебя возникла проблема...\n\n"
+            "<i>Мало ресурсов, тиммейт только сливает, а если ты соло игрок то клан не дает спокойно жить?</i>\n\n"
+            "Не переживай <b>мы уже решили эту проблему</b> ✅\n\n"
+            "🔥 У нас ты найдёшь самых лучших и доступных фармил!\n"
+            "Даже китайские фармилы нервно отдыхают в сторонке 😎\n\n"
+            "<b>Ниже ты можешь перейти в магазин или в свой профиль</b>"
+    ), reply_markup=create_btns(btns={
+            "👤 Профиль": "profile_f",
+            "💎 Магазин": "shop_f"
+    }, size=(1,2)))
     
 @up_router.message(Command('shop'))
 async def shop_command(message: Message, state: FSMContext):
-    
+
     await state.clear()
     
     await state.set_state(MessageState.shop_pg)
     
-    await message.answer(
+    await message.edit_text(
         text=(
             "<b>💰 Магазин </b>\n\n"
             "Что именно вы хотите приобрести?"
@@ -49,17 +65,16 @@ async def shop_command(message: Message, state: FSMContext):
             "🛒 Корзина": "backet_f",
             "⛏️ Фарм руды": "farm_ore_f",
             "🔧 Фарм компонентов": "farm_component_f",
-            "⚙️ Фарм скрапа": "fram_skrap_f",
-            "⬅️ Назад": "back"
+            "⚙️ Фарм скрапа": "fram_skrap_f"
         }, size=(1, 1))
     )
 
 @up_router.callback_query(F.data.startswith("shop_f"))
 async def shop_command_call(call: CallbackQuery, state: FSMContext):
-    
+
     await state.set_state(MessageState.shop_pg)
     
-    await call.message.answer(
+    await call.message.edit_text(
          text=(
             "<b>💰 Магазин </b>\n\n"
             "Что именно вы хотите приобрести?"
@@ -75,8 +90,8 @@ async def shop_command_call(call: CallbackQuery, state: FSMContext):
    
 
 @up_router.callback_query(MessageState.main_pg , F.data.startswith("profile_f"))
-async def backet_page(call: CallbackQuery, state: FSMContext):
-    
+async def profile_page(call: CallbackQuery, state: FSMContext):
+
     await state.set_state(MessageState.profile_pg)
     
     #Test 
@@ -98,10 +113,13 @@ async def backet_page(call: CallbackQuery, state: FSMContext):
     }, size=(1,2))
         )
 
-
 @up_router.callback_query(F.data.startswith("back"))
 async def back_command(call: CallbackQuery, state: FSMContext):
     current_state = await state.get_state()
     
-    if current_state == MessageState.backet_pg:
+    if current_state == MessageState.shop_pg:
+        await back_to_menu(call, state)
+    elif current_state == MessageState.profile_pg:
+        await back_to_menu(call, state)
+    elif current_state == MessageState.backet_pg:
         await shop_command_call(call, state)
