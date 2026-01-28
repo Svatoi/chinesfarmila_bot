@@ -16,5 +16,5 @@ class MessageState(StatesGroup):
     
     # Profile
     orders_pg = State()
-    server_pg = State()
-    history_pg = State()
+    topup_balance_pg = State()
+    reviews_pg = State()

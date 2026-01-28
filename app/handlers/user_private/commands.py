@@ -106,9 +106,7 @@ async def profile_page(call: CallbackQuery, state: FSMContext):
         "<i>Ниже ты можешь управлять заказами или вернуться в магазин</i> ⬇️"
     ),
         reply_markup=create_btns(btns={
-            "🛒 Мои заказы": "my_orders_f",
-            "➕ Пополнить баланс": "topup_balance_f",
-            "⭐ Отзывы": "reviews_f",
+
             "⬅️ Назад в меню": "back"
     }, size=(1,2))
         )
